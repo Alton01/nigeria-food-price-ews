@@ -50,7 +50,7 @@ export default function RootLayout({ children }: Readonly<{ children: React.Reac
         <ThemeProvider attribute="class" defaultTheme="system" enableSystem disableTransitionOnChange>
           <div className="flex min-h-screen flex-col">
             <header className="sticky top-0 z-40 border-b bg-background/85 backdrop-blur">
-              <div className="mx-auto flex h-16 max-w-6xl items-center justify-between gap-4 px-4">
+              <div className="mx-auto flex h-16 max-w-7xl items-center justify-between gap-4 px-4">
                 <Link href="/" className="flex items-center gap-2 font-semibold tracking-tight">
                   <span className="flex size-8 items-center justify-center rounded-lg bg-emerald-600 text-white dark:bg-emerald-500 dark:text-emerald-950">
                     <Wheat className="size-5" aria-hidden />
@@ -70,15 +70,16 @@ export default function RootLayout({ children }: Readonly<{ children: React.Reac
               </div>
             </header>
 
-            <main className="mx-auto w-full max-w-6xl flex-1 px-4 py-8">{children}</main>
+            <main className="mx-auto w-full max-w-7xl flex-1 px-4 py-8">{children}</main>
 
             <footer className="border-t">
-              <div className="mx-auto flex max-w-6xl flex-col gap-3 px-4 py-6 text-xs leading-relaxed text-muted-foreground sm:flex-row sm:items-center sm:justify-between">
+              <div className="mx-auto flex max-w-7xl flex-col gap-3 px-4 py-6 text-xs leading-relaxed text-muted-foreground sm:flex-row sm:items-center sm:justify-between">
+                 <BuiltBy variant="inline" className="shrink-0" />
                 <p>
                   Prices come from WFP market monitoring. Forecasts are estimates, not guarantees, and prices in
                   states marked &quot;estimated&quot; are modelled from north-east market trends.
                 </p>
-                <BuiltBy variant="inline" className="shrink-0" />
+              
               </div>
             </footer>
           </div>
