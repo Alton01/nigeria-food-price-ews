@@ -23,6 +23,7 @@ THRESHOLDS = META["alert_thresholds"]
 DRIVER_GROUPS = META["driver_groups"]
 CATEGORY_COLUMNS = ("food", "admin1")
 
+#loads the 1- and 2-month XGBoost models once, so each request is fast.
 MODELS = {}
 for h in HORIZONS:
     booster = xgb.Booster()
@@ -32,7 +33,7 @@ for h in HORIZONS:
 FX_FEATURES = ["fx_ret_1", "fx_ret_3", "fx_ret_12"]
 PETROL_FEATURES = ["petrol_ret_3"]
 
-
+#alert_level converts a score into Normal, Stress, Alert or Crisis using WFP's thresholds (0.25, 1 and 2)
 def alert_level(score):
     """Turns an ALPS score into WFP's alert level."""
     if score is None:
@@ -43,11 +44,14 @@ def alert_level(score):
         return "Stress"
     return "Alert" if score < THRESHOLDS["Crisis"] else "Crisis"
 
-
+#returns the stored history, forecasts and alerts for one state and food, or None if that pair doesn't exist.
 def get_series(state, food):
     """Returns the stored history, forecasts and alerts for one state and food, or None."""
     return APP_DATA["series"].get(state, {}).get(food)
 
+#builds the one-row table the model expects, with columns in the exact training order. 
+#Food and state become pd.Categorical with the same category lists as training, which is essential for correct predictions.
+#astype(float) turns any missing value (None) into a blank the model can handle.
 
 def build_frame(features):
     """Builds the one-row table the model expects, with food and state as categories."""
@@ -58,11 +62,14 @@ def build_frame(features):
     frame[numeric] = frame[numeric].astype(float)
     return frame[FEATURES]
 
-
+#adds a change to a feature, leaving it blank if it was blank.
 def shifted(value, shift):
     return None if value is None else value + shift
 
-
+#is the "what if" engine. It copies the latest inputs, then adds the shock: log1p(x / 100) turns "+10% naira per dollar"
+#(a weaker naira) or "+20% petrol" into the same log-change units as the exchange-rate and petrol features.
+#pred_contribs=True gives the SHAP values behind the scenario, grouped into the 8 drivers in percentage points,
+#like the stored forecasts.
 def scenario_forecast(state, food, exchange_rate_change_pct=0.0, petrol_change_pct=0.0):
     """Reruns both models for one state and food after an exchange-rate or petrol shock this month."""
     inputs = APP_DATA["latest_inputs"].get(f"{state}|{food}")
