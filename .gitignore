@@ -1,0 +1,18 @@
+# Python
+.venv/
+__pycache__/
+*.pyc
+
+# Node.js / Next.js (for the web folder later)
+node_modules/
+.next/
+out/
+
+# Secrets and local settings
+.env
+.env.*
+!.env.example
+.vercel/
+
+# macOS
+.DS_Store
