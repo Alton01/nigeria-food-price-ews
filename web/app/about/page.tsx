@@ -30,9 +30,16 @@ const TOOLS = [
   ["Website", "Next.js, TypeScript, Tailwind CSS, shadcn/ui, Recharts, deployed on Vercel"],
 ]
 
-function Section({ title, description, children }: { title: string; description?: string; children: React.ReactNode }) {
+type SectionProps = {
+  title: string
+  description?: string
+  className?: string
+  children: React.ReactNode
+}
+
+function Section({ title, description, className, children }: SectionProps) {
   return (
-    <Card>
+    <Card className={cn("w-full", className)}>
       <CardHeader>
         <CardTitle className="text-xl">{title}</CardTitle>
         {description && <CardDescription>{description}</CardDescription>}
@@ -44,19 +51,21 @@ function Section({ title, description, children }: { title: string; description?
 
 export default function AboutPage() {
   return (
-    <div className="mx-auto flex flex-col w-full max-w-7xl items-center justify-center space-y-8">
-      <section className="space-y-3 flex-col w-full max-w-7xl items-center justify-center text-center">
+    <div className="mx-auto w-full max-w-7xl space-y-8">
+      <section className="w-full space-y-3 text-center">
         <h1 className="text-3xl font-bold tracking-tight sm:text-4xl">About the model</h1>
-        <p className="max-w-7xl text-lg sm:text-xl font-medium ">
-                  Prices come from WFP market monitoring. Forecasts are estimates, not guarantees, and prices in
-                  states marked &quot;estimated&quot; are modelled from north-east market trends.
-                </p>
-        <p className="max-w-7xl text-sm sm:text-base">
+        <p className="text-lg font-medium sm:text-xl">
+          Prices come from WFP market monitoring. Forecasts are estimates, not guarantees, and prices in states marked
+          &quot;estimated&quot; are modelled from north-east market trends.
+        </p>
+        <p className="text-sm sm:text-base">
           NaijaFoodWatch shows what staple foods cost across 13 Nigerian states, forecasts prices one and two months
           ahead, and flags when prices are unusually high for the time of year. This page explains where the numbers
           come from, how well the forecasts work, and where they fall short.
         </p>
-        <BuiltBy />
+        <div className="flex justify-center">
+          <BuiltBy />
+        </div>
       </section>
 
       <Section title="The data" description="World Food Programme (WFP) market price monitoring, via the Humanitarian Data Exchange.">
