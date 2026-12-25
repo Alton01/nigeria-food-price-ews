@@ -7,7 +7,7 @@ export default function Home() {
       <section className="space-y-3 flex flex-col w-full max-w-7xl items-center justify-center text-center">
         <h1 className="text-3xl font-bold tracking-tight sm:text-4xl py-3">Nigeria food price early warning</h1>
         
-         <p className="max-w-7xl text-lg sm:text-xl font-semibold ">
+         <p className="max-w-7xl text-lg sm:text-xl font-medium">
                   Prices come from WFP market monitoring. Forecasts are estimates, not guarantees, and prices in
                   states marked &quot;estimated&quot; are modelled from north-east market trends.
                 </p>
